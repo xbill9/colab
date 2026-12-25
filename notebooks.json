@@ -31,6 +31,11 @@
         "parts/serve_llamacpp.py",
         "parts/outro_llamacpp.py"
       ]
+    },
+    "llamacpp_tpu_drafters_qat_e2b_v5e1.py": {
+      "title": "Drafters and QAT: Gemma 4 E2B, nine ways, on llama.cpp and a Colab TPU",
+      "accelerator": "TPU",
+      "tpu": "v5e1"
     }
   },
   "authors": [
