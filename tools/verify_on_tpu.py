@@ -184,7 +184,9 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
         # because it resolves names from local metadata, and that then tripped
         # TooManyAssignmentsError on every further attempt. They bill until
         # they idle out or a human kills them in the Colab UI.
-        if any(m in text for m in ("ReadTimeout", "Read timed out", "ConnectionError")):
+        if any(
+            m in text for m in ("ReadTimeout", "Read timed out", "timed out. Run `colab sessions`", "ConnectionError")
+        ):
             print(
                 "  timed out -- NOT retrying: the runtime may exist despite the timeout.\n"
                 "  Check for orphans and clear them before trying again:\n"
