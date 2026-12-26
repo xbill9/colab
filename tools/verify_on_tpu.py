@@ -72,8 +72,8 @@ STDERR_ALLOWLIST = (
     "Successfully renamed PrivateUse1 backend",
 )
 
-# `colab exec --timeout` is a deadline per cell: the cell's whole run, not the
-# gap between outputs. The CLI default of 30 s fails notebook 02 on its first
+# `colab exec --timeout` is an idle limit since CLI 0.8: the longest wait for the
+# next output, not the cell's whole run (it was the latter in 0.6). The CLI default of 30 s fails notebook 02 on its first
 # download. Its slowest cells are the 26 GB download (5-15 min) and each
 # checkpoint's load-and-measure cell (load alone 320-396 s on v5e-1).
 EXEC_TIMEOUT_S = 1800

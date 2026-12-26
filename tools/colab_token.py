@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Print a Google access token carrying the `colaboratory` scope, for the Colab API and MCP endpoint.
 
-The token comes from the Colab CLI's own login (`~/.config/colab-cli/token.json`), which is the
-credential on this machine that holds the scope. Plain `gcloud auth application-default login`
+The token comes from the Colab CLI's own login, which is the credential on this machine that holds
+the scope. CLI 0.8 keeps it in the OS keyring; older releases kept it in
+`~/.config/colab-cli/token.json`. The keyring is read first, then that file. Set COLAB_CLI_TOKEN to
+a token file to use that file instead of either. Plain `gcloud auth application-default login`
 grants `cloud-platform` only, and every Colab API method refuses that with
 ACCESS_TOKEN_SCOPE_INSUFFICIENT. Sign in once with:
 
@@ -25,7 +27,7 @@ Register the hosted MCP endpoint in Claude Code with this as its header source:
       "url": "https://colaboratory.googleapis.com/mcp",
       "headersHelper": "COLAB_QUOTA_PROJECT=<your-project> python3 /path/to/colab/tools/colab_token.py --header"}'
 
-The refreshed token is held in memory only; the CLI's token file is never rewritten.
+The refreshed token is held in memory only; the CLI's stored login is never rewritten.
 """
 
 from __future__ import annotations
@@ -35,6 +37,7 @@ import os
 import pathlib
 import subprocess
 import sys
+import threading
 
 SCOPE = "https://www.googleapis.com/auth/colaboratory"
 
@@ -50,7 +53,51 @@ def quota_project() -> str:
         return ""
 
 
-TOKEN_FILE = pathlib.Path(os.environ.get("COLAB_CLI_TOKEN", "~/.config/colab-cli/token.json")).expanduser()
+LEGACY_TOKEN_FILE = pathlib.Path("~/.config/colab-cli/token.json")
+# The names google-colab-cli 0.8 stores its login under (colab_cli/auth.py).
+KEYRING_SERVICE, KEYRING_USER = "google-colab-cli", "oauth_token"
+KEYRING_TIMEOUT = 15.0
+
+
+def keyring_login() -> str | None:
+    """The CLI's login from the OS keyring. A locked keyring can block, so the wait is bounded."""
+    try:
+        import keyring
+    except ImportError:
+        return None
+    # cron and other bare environments lack the bus address the Linux keyring is reached through.
+    if sys.platform == "linux" and "DBUS_SESSION_BUS_ADDRESS" not in os.environ:
+        bus = pathlib.Path(f"/run/user/{os.getuid()}/bus")
+        if bus.exists():
+            os.environ["DBUS_SESSION_BUS_ADDRESS"] = f"unix:path={bus}"
+    result: dict = {}
+
+    def read() -> None:
+        try:
+            result["value"] = keyring.get_password(KEYRING_SERVICE, KEYRING_USER)
+        except Exception as e:  # any backend can raise its own type
+            result["error"] = e
+
+    thread = threading.Thread(target=read, daemon=True)
+    thread.start()
+    thread.join(KEYRING_TIMEOUT)
+    if thread.is_alive():
+        print(f"OS keyring did not answer in {KEYRING_TIMEOUT:g} s (locked?)", file=sys.stderr)
+    elif "error" in result:
+        print(f"could not read the OS keyring: {result['error']}", file=sys.stderr)
+    return result.get("value")
+
+
+def stored_login() -> tuple[dict, str]:
+    """The saved login and where it came from."""
+    override = os.environ.get("COLAB_CLI_TOKEN")
+    if not override and (value := keyring_login()):
+        return json.loads(value), "the OS keyring"
+    path = pathlib.Path(override or LEGACY_TOKEN_FILE).expanduser()
+    if not path.is_file():
+        where = str(path) if override else f"the OS keyring or {path}"
+        sys.exit(f"no Colab CLI login in {where}; run: colab --auth oauth2 sessions")
+    return json.loads(path.read_text()), str(path)
 
 
 def access_token() -> str:
@@ -58,11 +105,10 @@ def access_token() -> str:
     from google.auth.exceptions import RefreshError
     from google.oauth2.credentials import Credentials
 
-    if not TOKEN_FILE.is_file():
-        sys.exit(f"no Colab CLI login at {TOKEN_FILE}; run: colab --auth oauth2 sessions")
-    creds = Credentials.from_authorized_user_file(str(TOKEN_FILE))
+    info, source = stored_login()
+    creds = Credentials.from_authorized_user_info(info)
     if SCOPE not in (creds.scopes or []):
-        sys.exit(f"{TOKEN_FILE} lacks the {SCOPE} scope; run: colab --auth oauth2 sessions")
+        sys.exit(f"the login in {source} lacks the {SCOPE} scope; run: colab --auth oauth2 sessions")
     try:
         creds.refresh(google.auth.transport.requests.Request())
     except RefreshError as e:

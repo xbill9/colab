@@ -15,6 +15,7 @@ help:
 
 setup:
 	$(PY) -m pip install -r requirements-dev.txt
+	$(PY) -m pip install --no-deps 'google-colab-cli>=0.8.1'
 	@command -v colab >/dev/null || echo "note: 'colab' not on PATH; try: uv tool install google-colab-cli"
 
 build:

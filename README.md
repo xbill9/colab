@@ -32,7 +32,8 @@ create runtimes, run code on them and delete them, from a script or from an agen
 `make verify` uses the MCP endpoint to run the notebook on a fresh v5e-1. To set it up yourself:
 
 1. **A credential with the `colaboratory` scope.** The Colab CLI's login carries it:
-   `pip install google-colab-cli`, then `colab --auth oauth2 sessions` once. A plain
+   `make setup`, then `colab --auth oauth2 sessions` once. CLI 0.8 keeps the login in the OS keyring,
+   and `tools/colab_token.py` reads it from there. A plain
    `gcloud auth application-default login` token lacks the scope and every call is refused.
 2. **A quota project** with the API enabled:
    `gcloud services enable colaboratory.googleapis.com --project <your-project>`.
