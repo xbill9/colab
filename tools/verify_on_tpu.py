@@ -85,7 +85,10 @@ def colab(auth: str, *args: str, **kw) -> subprocess.CompletedProcess:
     print(f"  $ {' '.join(cmd)}", flush=True)
     # stdin is closed so an auth prompt fails fast instead of hanging a CI run
     # waiting for a code nobody is there to paste.
-    return subprocess.run(cmd, text=True, stdin=subprocess.DEVNULL, **kw)
+    # The CLI gives up on a request after about 2 minutes by default. On 2026-12-26 the v5e-1
+    # requests that succeeded took 189 and 211 s, so the default abandons them while they wait.
+    env = {"COLAB_CLI_REQUEST_TIMEOUT": "900", **os.environ}
+    return subprocess.run(cmd, text=True, stdin=subprocess.DEVNULL, env=env, **kw)
 
 
 def scan(executed: pathlib.Path) -> list[str]:
