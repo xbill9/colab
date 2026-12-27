@@ -1,0 +1,67 @@
+{
+ "1a": {
+  "model": "stock",
+  "drafter": "none",
+  "draft_tokens": 0,
+  "gb": 3.349516256,
+  "ready_s": 21.432579486999998,
+  "warm_s": 45.089599233,
+  "tok_s": 22.18345568803748,
+  "prompts": {
+   "code": {
+    "tok_s": 22.250392479472048,
+    "min": 21.929058892508568,
+    "max": 22.29983341587187,
+    "tokens": 256,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+   },
+   "chat": {
+    "tok_s": 22.293727288265327,
+    "min": 22.140813489954844,
+    "max": 22.57890597142998,
+    "tokens": 256,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+   },
+   "story": {
+    "tok_s": 22.729740180351133,
+    "min": 21.876324643628237,
+    "max": 22.97188439538811,
+    "tokens": 256,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+   },
+   "explain": {
+    "tok_s": 22.55462331744721,
+    "min": 21.4989978094629,
+    "max": 22.55809904757052,
+    "tokens": 256,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To turn from a liquid to a gas, it needs energy. The refrigerator \"steals\" that energy from the food and the air *inside* the fridge. This is why the inside gets cold!\n\n### 3. The Heat Dump"
+   },
+   "facts": {
+    "tok_s": 20.868458495254842,
+    "min": 20.638214527360606,
+    "max": 21.085335826970592,
+    "tokens": 256,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+   },
+   "summary": {
+    "tok_s": 22.456104619989272,
+    "min": 21.1448261154659,
+    "max": 22.578858171445734,
+    "tokens": 188,
+    "drafted": 0,
+    "accepted": 0,
+    "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the burden of taxation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+   }
+  }
+ }
+}
