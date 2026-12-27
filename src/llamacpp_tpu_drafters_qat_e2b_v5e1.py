@@ -89,6 +89,17 @@ if LIBTPU is None:
     raise RuntimeError("libtpu.so not found: is this a TPU runtime? Runtime > Change runtime type > v5e-1 TPU")
 print(f"libtpu.so: {LIBTPU}")
 
+# Stop here, before the downloads, if this runtime has no TPU
+check = subprocess.run(
+    [str(BIN / "llama-server"), "--list-devices"],
+    env=dict(os.environ, GGML_BACKEND_PATH=str(BIN / "libggml-tpu.so"), GGML_TPU_LIBTPU=LIBTPU),
+    capture_output=True,
+    text=True,
+    timeout=180,
+)
+if "ggml-tpu: no device" in check.stdout + check.stderr:
+    raise RuntimeError("This runtime has no TPU. Runtime > Change runtime type > v5e-1 TPU, then Runtime > Run all")
+
 # %% [markdown]
 # ## 2. Download the six files
 #
