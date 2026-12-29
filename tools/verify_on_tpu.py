@@ -78,6 +78,9 @@ STDERR_ALLOWLIST = (
 # checkpoint's load-and-measure cell (load alone 320-396 s on v5e-1).
 EXEC_TIMEOUT_S = 1800
 
+# How long to wait after an unanswered request before asking whether it made a runtime.
+SETTLE_S = 60
+
 
 def colab(auth: str, *args: str, **kw) -> subprocess.CompletedProcess:
     """Invoke the Colab CLI. `--auth` is global, so it precedes the subcommand."""
@@ -144,6 +147,12 @@ def check_adc() -> bool:
     return True
 
 
+def server_is_empty(auth: str) -> bool:
+    """True only when Colab itself says this account holds no runtime, named or orphaned."""
+    result = colab(auth, "sessions", capture_output=True)
+    return result.returncode == 0 and "No active sessions found on server" in (result.stdout or "")
+
+
 def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
     """Allocate a TPU runtime, retrying only failures that retrying can fix.
 
@@ -153,12 +162,13 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
       "Service Unavailable" (HTTP 503)       -- refused, nothing allocated.
                                                 Safe to retry; often clears.
       ReadTimeout / ConnectionError          -- SILENCE, not refusal. The
-                                                runtime may exist. Never retry.
+                                                runtime may exist. Retry only
+                                                once the server lists none.
       "TooManyAssignments"                   -- you already hold runtimes,
                                                 probably orphans. Go look.
 
-    Only the 503 is retried. See the comment in the loop for what retrying a
-    timeout cost on 2026-09-20.
+    502 and 504 are treated like silence. See the comment in the loop for what
+    retrying a timeout blindly cost on 2026-09-20.
 
     Observed the same day: v5e-1 returned 503 while a CPU runtime provisioned
     normally, which is how you tell capacity apart from an auth problem.
@@ -177,7 +187,7 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
             )
             return False
 
-        # A timeout is NOT retryable, and this is the expensive lesson.
+        # A timeout is NOT retryable blindly, and this is the expensive lesson.
         #
         # A 503 is a refusal: nothing was built. A ReadTimeout is silence --
         # the assign request may well have succeeded and left a runtime the CLI
@@ -187,17 +197,36 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
         # because it resolves names from local metadata, and that then tripped
         # TooManyAssignmentsError on every further attempt. They bill until
         # they idle out or a human kills them in the Colab UI.
-        if any(
-            m in text for m in ("ReadTimeout", "Read timed out", "timed out. Run `colab sessions`", "ConnectionError")
-        ):
-            print(
-                "  timed out -- NOT retrying: the runtime may exist despite the timeout.\n"
-                "  Check for orphans and clear them before trying again:\n"
-                f"      colab --auth {auth} sessions        # `[?]` rows are orphans\n"
-                "      https://colab.research.google.com/  Runtime > Manage sessions",
-                file=sys.stderr,
+        # So wait, ask the server what this account holds, and retry only if it says nothing.
+        no_answer = any(
+            m in text
+            for m in (
+                "ReadTimeout",
+                "Read timed out",
+                "timed out. Run `colab sessions`",
+                "ConnectionError",
+                "HTTP 502",
+                "HTTP 504",
             )
-            return False
+        )
+        if no_answer:
+            reason = text.strip().splitlines()[-1][:200]
+            print(f"  attempt {attempt}/{attempts}: no answer from Colab ({reason})", file=sys.stderr, flush=True)
+            time.sleep(SETTLE_S)
+            if not server_is_empty(auth):
+                print(
+                    "  NOT retrying: a runtime may exist, or the session list could not be read.\n"
+                    "  Check for orphans and clear them before trying again:\n"
+                    f"      colab --auth {auth} sessions        # `[?]` rows are orphans\n"
+                    "      https://colab.research.google.com/  Runtime > Manage sessions",
+                    file=sys.stderr,
+                )
+                return False
+            if attempt == attempts:
+                print(f"  no {tpu} after {attempts} attempts; no runtime was left behind", file=sys.stderr)
+                return False
+            print("  no runtime was created; trying again", file=sys.stderr, flush=True)
+            continue
 
         if "TooManyAssignments" in text:
             print(
@@ -224,7 +253,7 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
             )
             return False
 
-        wait = 30 * attempt
+        wait = min(30 * attempt, 120)
         print(f"  waiting {wait}s", file=sys.stderr, flush=True)
         time.sleep(wait)
     return False
