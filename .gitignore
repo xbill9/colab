@@ -4,3 +4,4 @@ __pycache__/
 # colab exec drops the executed copy beside the input; verify_on_tpu.py moves it
 # into runs/, so one landing here means a run was interrupted.
 notebooks/*_output.ipynb
+v5e1.log
