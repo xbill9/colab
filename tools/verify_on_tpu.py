@@ -191,8 +191,7 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
         # First, because the CLI's traceback for this quotes source lines that name the other errors.
         if "Reauthentication is needed" in text or "RefreshError" in text:
             print(
-                "  the Colab login expired. Sign in again, then rerun:\n"
-                f"      colab --auth {auth} sessions",
+                f"  the Colab login expired. Sign in again, then rerun:\n      colab --auth {auth} sessions",
                 file=sys.stderr,
             )
             return False
