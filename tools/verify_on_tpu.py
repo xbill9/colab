@@ -148,9 +148,17 @@ def check_adc() -> bool:
 
 
 def server_is_empty(auth: str) -> bool:
-    """True only when Colab itself says this account holds no runtime, named or orphaned."""
-    result = colab(auth, "sessions", capture_output=True)
-    return result.returncode == 0 and "No active sessions found on server" in (result.stdout or "")
+    """True only when Colab itself says this account holds no runtime, named or orphaned.
+
+    A failed check is repeated for about 5 minutes: a laptop that has just woken has no network yet.
+    """
+    for check in range(6):
+        if check:
+            time.sleep(SETTLE_S)
+        result = colab(auth, "sessions", capture_output=True)
+        if result.returncode == 0:
+            return "No active sessions found on server" in (result.stdout or "")
+    return False
 
 
 def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
