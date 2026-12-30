@@ -172,7 +172,7 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
       ReadTimeout / ConnectionError          -- SILENCE, not refusal. The
                                                 runtime may exist. Retry only
                                                 once the server lists none.
-      "TooManyAssignments"                   -- you already hold runtimes,
+      "Allocation refused"                   -- you already hold runtimes,
                                                 probably orphans. Go look.
 
     502 and 504 are treated like silence. See the comment in the loop for what
@@ -187,6 +187,15 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
         if result.returncode == 0:
             print("  READY")
             return True
+
+        # First, because the CLI's traceback for this quotes source lines that name the other errors.
+        if "Reauthentication is needed" in text or "RefreshError" in text:
+            print(
+                "  the Colab login expired. Sign in again, then rerun:\n"
+                f"      colab --auth {auth} sessions",
+                file=sys.stderr,
+            )
+            return False
 
         if "rejected accelerator" in text:
             print(
@@ -236,7 +245,7 @@ def provision(auth: str, session: str, tpu: str, attempts: int) -> bool:
             print("  no runtime was created; trying again", file=sys.stderr, flush=True)
             continue
 
-        if "TooManyAssignments" in text:
+        if "Allocation refused (precondition failed)" in text:
             print(
                 "  assignment cap reached -- you are already holding runtimes.\n"
                 f"      colab --auth {auth} sessions\n"
