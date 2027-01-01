@@ -1,0 +1,7 @@
+# Destination URLs. PENDING fails the run on purpose.
+devto-gde  = PENDING
+medium     = SKIP
+substack   = SKIP
+builder    = SKIP
+repo       = https://github.com/xbill9/colab
+devto-aws  = SKIP

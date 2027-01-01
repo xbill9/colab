@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
-"""Textless covers for the two Colab articles, in the publishing kit's palette.
+"""Textless covers for the Colab articles, in the publishing kit's palette.
 
 gemma4-colab-tpu: a TPU die with a chat bubble rising from it -- a model you can talk to, on a chip.
 colab-mcp:        a plug and cable running into a notebook page inside a cloud -- an agent plugged into
                   hosted notebooks.
+drafters-two-v5e1: two identical chips, one fed through a pinched pipe -- same TPU, different host path.
 
 Drawn at 2x and downsampled; written at dev.to's displayed ratio (1376x578) and Builder Center's
 (1200x675), each named by a hash of its bytes so a regenerated cover is a new URL.
@@ -136,6 +137,53 @@ def mcp_cover(w, h):
     return img
 
 
+def two_chips_cover(w, h):
+    """Two identical dies, each fed by a pipe from the host; the left pipe is pinched by a clamp."""
+    img, d = canvas(w, h)
+    u = min(w, h) / 578 * S
+    half = 105 * u
+    dy = h * S * 0.34
+    for side, fx in enumerate((0.27, 0.73)):
+        cx, cy = w * S * fx, dy
+        die = (cx - half, cy - half, cx + half, cy + half)
+        img = glow(img, die, BLUE, 24 * u)
+        d = ImageDraw.Draw(img)
+        for i in range(7):
+            t = -half + (i + 0.5) * (2 * half / 7)
+            for x0, y0, x1, y1 in (
+                (cx + t - 6 * u, cy - half - 24 * u, cx + t + 6 * u, cy - half),
+                (cx - half - 24 * u, cy + t - 6 * u, cx - half, cy + t + 6 * u),
+                (cx + half, cy + t - 6 * u, cx + half + 24 * u, cy + t + 6 * u),
+            ):
+                d.rectangle((x0, y0, x1, y1), fill=RULE)
+        # pipe from the host at the bottom edge up into the die
+        top, bottom, wide = cy + half, h * S, 46 * u
+        mid = (top + bottom) / 2
+        if side == 0:
+            thin = 7 * u
+            d.polygon(
+                [(cx - wide, bottom), (cx - wide, mid + 62 * u), (cx - thin, mid + 12 * u), (cx - thin, top),
+                 (cx + thin, top), (cx + thin, mid + 12 * u), (cx + wide, mid + 62 * u), (cx + wide, bottom)],
+                fill=ORANGE,
+            )  # fmt: skip
+            for sx in (-1, 1):  # clamp jaws
+                x0, x1 = sorted((cx + sx * thin, cx + sx * 120 * u))
+                d.rounded_rectangle((x0, mid - 26 * u, x1, mid + 26 * u), radius=8 * u, fill=PAPER)
+                x0, x1 = sorted((cx + sx * 120 * u, cx + sx * 150 * u))
+                d.rounded_rectangle((x0, mid - 50 * u, x1, mid + 50 * u), radius=8 * u, fill=RULE)
+        else:
+            d.rectangle((cx - wide, top, cx + wide, bottom), fill=ORANGE)
+        d.rounded_rectangle(die, radius=20 * u, fill=LIFT, outline=RULE, width=int(4 * u))
+        pad, gap = 24 * u, 10 * u
+        tile = (2 * half - 2 * pad - 3 * gap) / 4
+        lit = 3 if side == 0 else 16
+        for n in range(16):
+            r, c = 3 - n // 4, n % 4
+            x0, y0 = cx - half + pad + c * (tile + gap), cy - half + pad + r * (tile + gap)
+            d.rounded_rectangle((x0, y0, x0 + tile, y0 + tile), radius=6 * u, fill=BLUE if n < lit else (44, 56, 76))
+    return img
+
+
 def write(draw, slug):
     out = {}
     for mode, (w, h) in SIZES.items():
@@ -153,3 +201,4 @@ def write(draw, slug):
 if __name__ == "__main__":
     write(tpu_cover, "gemma4-colab-tpu")
     write(mcp_cover, "colab-mcp")
+    write(two_chips_cover, "drafters-two-v5e1")

@@ -1,0 +1,144 @@
+ggml-tpu 98107ca6ebd6a13713d81c800bee12dca0a9f2c0
+llama.cpp 7182ef71e6d5dd0c8ea76486fac134fcd25025d4 + llama.cpp-kv-full.patch
+built 2026-11-22T13:54Z on Ubuntu 24.04.5 LTS
+
+libtpu.so: /usr/local/lib/python3.13/site-packages/libtpu/libtpu.so
+stock model      3.35 GB in  46.0 s
+stock drafter    0.17 GB in   2.7 s
+repack model     2.62 GB in  24.5 s
+repack drafter   0.06 GB in   1.4 s
+plain model      9.31 GB in  82.9 s
+plain drafter    0.17 GB in   2.4 s
+ready
+Run 1a: stock model, drafter: none
+server ready in 14.3 s, warmed up at 33.1 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         65.0   65.0   66.9    256            -
+chat         64.3   64.2   65.2    256            -
+story        64.3   64.0   64.8    256            -
+explain      66.1   64.0   66.4    256            -
+facts        66.0   65.2   66.3    256            -
+summary      65.4   64.1   65.7    198            -
+
+geometric mean: 65.2 tokens/s
+Run 1b: stock model, drafter: stock
+server ready in 16.3 s, warmed up at 48.5 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        111.1  109.5  112.4    256          83%
+chat         75.3   23.9   76.6    256          40%
+story        72.1   71.8   72.9    256          34%
+explain      82.6   82.5   83.6    256          47%
+facts        87.9   87.5   89.0    256          55%
+summary      72.8   72.5   73.0    198          36%
+
+geometric mean: 82.7 tokens/s
+Run 1c: stock model, drafter: repack
+server ready in 16.7 s, warmed up at 49.2 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        111.6  111.4  112.7    256          83%
+chat         76.7   24.2   77.4    256          40%
+story        71.0   70.9   72.5    256          34%
+explain      81.2   80.4   82.1    256          46%
+facts        88.9   86.8   89.7    256          55%
+summary      73.9   72.6   74.2    198          35%
+
+geometric mean: 82.9 tokens/s
+Run 2a: repack model, drafter: none
+server ready in 15.3 s, warmed up at 34.0 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        106.4  104.2  107.0    256            -
+chat        105.0  104.7  105.0    256            -
+story       107.1  105.5  107.5    256            -
+explain     105.6  105.4  107.8    256            -
+facts       105.1  105.1  107.1    256            -
+summary     105.8  104.8  107.9    148            -
+
+geometric mean: 105.8 tokens/s
+Run 2b: repack model, drafter: stock
+server ready in 17.5 s, warmed up at 49.8 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        172.5   29.1  174.8    256          85%
+chat        129.8  129.1  130.5    256          48%
+story       108.5  106.4  108.7    256          30%
+explain     132.7  132.3  136.4    256          50%
+facts       133.9  133.5  137.2    256          53%
+summary     117.8  116.5  118.1    140          36%
+
+geometric mean: 131.1 tokens/s
+Run 2c: repack model, drafter: repack
+server ready in 17.5 s, warmed up at 49.9 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        182.3   29.6  183.3    256          85%
+chat        129.3  128.6  129.4    256          48%
+story       107.7  107.2  109.2    256          30%
+explain     131.3  130.9  132.0    256          49%
+facts       136.5  135.1  139.2    256          52%
+summary     115.2  114.5  115.2    140          36%
+
+geometric mean: 131.8 tokens/s
+Run 3a: plain model, drafter: none
+server ready in 15.5 s, warmed up at 33.8 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        106.6  106.1  106.7    256            -
+chat        105.1  105.1  105.8    256            -
+story       105.8  105.3  107.6    256            -
+explain     105.5  105.4  106.1    256            -
+facts       105.1  104.3  105.4    256            -
+summary     103.9  103.3  103.9    150            -
+
+geometric mean: 105.3 tokens/s
+Run 3b: plain model, drafter: plain
+server ready in 17.5 s, warmed up at 49.8 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        176.2   29.1  178.1    256          81%
+chat        124.8  124.6  124.8    256          41%
+story       105.7  104.7  105.9    256          26%
+explain     128.8  128.3  129.2    256          44%
+facts       146.1  145.7  146.6    256          58%
+summary     120.1  120.0  121.1    150          40%
+
+geometric mean: 131.8 tokens/s
+Run 3c: plain model, drafter: repack
+server ready in 17.5 s, warmed up at 57.2 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        177.3  176.8  179.1    256          81%
+chat        127.2  125.7  130.0    256          43%
+story       105.7  104.9  110.4    256          27%
+explain     126.0  124.4  129.3    256          42%
+facts       142.0  141.8  142.5    256          55%
+summary     116.6  116.6  117.2    150          36%
+
+geometric mean: 130.7 tokens/s
+run model   drafter  files GB  ready s  tokens/s  vs no drafter     vs 1a  drafts kept  same replies
+1a  stock   none         3.35     14.3      65.2              -     1.00x            -             -
+1b  stock   stock        3.52     16.3      82.7          1.27x     1.27x        47.2%        4 of 6
+1c  stock   repack       3.41     16.7      82.9          1.27x     1.27x        47.0%        4 of 6
+2a  repack  none         2.62     15.3     105.8              -     1.62x            -             -
+2b  repack  stock        2.79     17.5     131.1          1.24x     2.01x        48.7%        2 of 6
+2c  repack  repack       2.68     17.5     131.8          1.25x     2.02x        48.5%        2 of 6
+3a  plain   none         9.31     15.5     105.3              -     1.62x            -             -
+3b  plain   plain        9.48     17.5     131.8          1.25x     2.02x        46.0%        4 of 6
+3c  plain   repack       9.37     17.5     130.7          1.24x     2.00x        45.5%        4 of 6
+
+tokens/s by prompt
+run     code     chat    story  explain    facts  summary
+1a      65.0     64.3     64.3     66.1     66.0     65.4
+1b     111.1     75.3     72.1     82.6     87.9     72.8
+1c     111.6     76.7     71.0     81.2     88.9     73.9
+2a     106.4    105.0    107.1    105.6    105.1    105.8
+2b     172.5    129.8    108.5    132.7    133.9    117.8
+2c     182.3    129.3    107.7    131.3    136.5    115.2
+3a     106.6    105.1    105.8    105.5    105.1    103.9
+3b     176.2    124.8    105.7    128.8    146.1    120.1
+3c     177.3    127.2    105.7    126.0    142.0    116.6
+
+raw results: /root/llamacpp-tpu/drafters-qat-results.json

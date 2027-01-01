@@ -1,0 +1,12 @@
+Second flex-start run, v5e1-flex, us-west4-a, 2026-12-31, libtpu 0.0.55, Python 3.13.18, script runs/2026-12-31/flex/repeat.py.
+Captured from the container log at 20:01 EST. The VM reached its 4-hour limit before the raw JSON was copied, so these averages are all that remains.
+The runs on libtpu 0.0.50 that followed have no surviving results.
+1a 65.1
+1b 83.9
+1c 83.2
+2a 101.7
+2b 129.9
+2c 129.1
+3a 104.4
+3b 129.1
+3c 128.2

@@ -1,0 +1,6 @@
+v5e1-flex, captured with gcloud and ssh, 2026-12-31
+queued resource createTime 2026-12-31T23:23:59Z, FLEX_START, maxRunDuration 14400s (4h), valid until 2027-01-01T01:23:59Z (2h)
+node createTime 2026-12-31T23:24:30Z, terminationTimestamp 2027-01-01T03:24:20Z
+ssh answered by 2026-12-31T23:26:38Z: 24 CPUs, AMD EPYC 7B13, 47 GB memory, Ubuntu 22.04.5 LTS, glibc 2.35, Python 3.10.12
+container python:3.13, libtpu 0.0.55, huggingface_hub 2.9.0; llama-server log: n_threads = 12
+Colab, same day: usage rate 3.43 compute units per hour while the TPU was up
