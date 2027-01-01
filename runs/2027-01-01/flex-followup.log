@@ -1,0 +1,232 @@
+ggml-tpu 98107ca6ebd6a13713d81c800bee12dca0a9f2c0
+llama.cpp 7182ef71e6d5dd0c8ea76486fac134fcd25025d4 + llama.cpp-kv-full.patch
+built 2026-11-22T13:54Z on Ubuntu 24.04.5 LTS
+
+libtpu.so: /usr/local/lib/python3.13/site-packages/libtpu/libtpu.so
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+stock model      3.35 GB in  39.8 s
+stock drafter    0.17 GB in   2.8 s
+repack model     2.62 GB in  24.2 s
+repack drafter   0.06 GB in   1.5 s
+plain model      9.31 GB in  92.3 s
+plain drafter    0.17 GB in   2.6 s
+ready
+[gap]    177s host {"libtpu": "0.0.55", "python": "3.13.18", "colab": false, "lscpu": "CPU(s):                                  24\nModel name:                              AMD EPYC 7B13\nThread(s) per core:                      2\nHypervisor vendor:                       KVM\nL3 cache:                                64 MiB (2 instances)", "uname": "Linux t1v-n-f88e301f-w-0 6.8.0-1077-gcp #85~22.04.1-Ubuntu SMP Thu Dec  3 11:18:07 UTC 2026 x86_64 GNU/Linux", "dmesg": "[    0.000000] Linux version 6.8.0-1077-gcp (buildd@lcy02-amd64-030) (x86_64-linux-gnu-gcc-12 (Ubuntu 12.3.0-1ubuntu1~22.04.3) 12.3.0, GNU ld (GNU Binutils for Ubuntu) 2.38) #85~22.04.1-Ubuntu SMP Thu Dec  3 11:18:07 UTC 2026 (Ubuntu 6.8.0-1077.85~22.04.1-gcp 6.8.12)\n[    0.000000] Command line: BOOT_IMAGE=/boot/vmlinuz-6.8.0-1077-gcp root=PARTUUID=447c8616-498a-4f3a-8fcb-f28c65fa12e4 ro idle=poll transparent_hugepage=always console=ttyS0,115200 panic=-1\n[    0.000000] KERNEL supported cpus:\n[    0.000000]   Intel GenuineIntel\n[    0.000000]   AMD AuthenticAMD", "cpu_max": "max 100000", "affinity": 24, "load": [2.87109375, 1.748046875, 0.76513671875], "os": "PRETTY_NAME=\"Debian GNU/Linux 13 (trixie)\"", "python_loop_s": 1.370152092000012, "memcpy_gb_s": 0.23756818880102495, "stat_us": 2.9219012849998194, "thread_roundtrip_us": 14.087126949999629}
+
+[notice] A new release of pip is available: 26.2.2 -> 26.3.1
+[notice] To update, run: pip install --upgrade pip
+[gap]    184s start libtpu-0.0.50 1a
+Run 1a: stock model, drafter: none
+server ready in 15.3 s, warmed up at 35.5 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         61.2   61.2   62.7    256            -
+chat         63.2   62.4   63.6    256            -
+story        64.1   62.1   64.2    256            -
+explain      61.8   60.9   62.3    256            -
+facts        62.3   60.9   63.4    256            -
+summary      63.6   61.9   63.6    188            -
+
+geometric mean: 62.7 tokens/s
+[gap]    291s RESULT libtpu-0.0.50 1a 62.7 tokens/s
+[gap]    291s start libtpu-0.0.50 2a
+Run 2a: repack model, drafter: none
+server ready in 16.3 s, warmed up at 36.4 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        107.1  106.8  107.6    256            -
+chat        106.8  106.7  106.8    256            -
+story       104.6  104.1  106.6    256            -
+explain     103.3  103.1  104.5    256            -
+facts       102.8  102.6  103.9    256            -
+summary     102.5  101.7  102.9    140            -
+
+geometric mean: 104.5 tokens/s
+[gap]    369s RESULT libtpu-0.0.50 2a 104.5 tokens/s
+[gap]    369s start libtpu-0.0.50 2c
+Run 2c: repack model, drafter: repack
+server ready in 18.7 s, warmed up at 54.2 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        185.6   27.5  187.8    256          85%
+chat        137.5  137.2  137.6    256          48%
+story       117.0  116.9  117.5    256          33%
+explain     133.9  133.7  136.5    256          47%
+facts       140.0  139.2  140.5    256          53%
+summary     119.2  116.3  119.6    140          36%
+
+geometric mean: 137.2 tokens/s
+[gap]    465s RESULT libtpu-0.0.50 2c 137.2 tokens/s
+[gap]    465s start libtpu-0.0.55 1a
+Run 1a: stock model, drafter: none
+server ready in 14.5 s, warmed up at 33.5 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         65.3   64.7   65.7    256            -
+chat         65.8   64.6   66.7    256            -
+story        64.7   63.2   65.4    256            -
+explain      64.8   64.2   65.2    256            -
+facts        65.6   63.2   66.0    256            -
+summary      63.8   61.5   65.1    198            -
+
+geometric mean: 65.0 tokens/s
+[gap]    569s RESULT libtpu-0.0.55 1a 65.0 tokens/s
+[gap]   1137s RESULT gsm8k 1a 90 of 100 cut off 3
+[gap]   1137s start libtpu-0.0.55 1b
+Run 1b: stock model, drafter: stock
+server ready in 16.7 s, warmed up at 49.0 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        111.7  110.5  112.4    256          83%
+chat         76.4   24.0   77.2    256          40%
+story        72.1   71.8   72.5    256          34%
+explain      81.9   81.2   82.3    256          47%
+facts        89.2   89.0   90.3    256          55%
+summary      73.0   72.9   73.6    198          36%
+
+geometric mean: 83.1 tokens/s
+[gap]   1250s RESULT libtpu-0.0.55 1b 83.1 tokens/s
+[gap]   1250s start libtpu-0.0.55 1c
+Run 1c: stock model, drafter: repack
+server ready in 16.9 s, warmed up at 49.7 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        110.3  109.3  110.9    256          83%
+chat         75.2   23.8   76.6    256          40%
+story        71.2   71.0   71.4    256          34%
+explain      81.8   81.0   82.2    256          46%
+facts        88.8   88.7   91.2    256          55%
+summary      73.4   72.6   73.7    198          35%
+
+geometric mean: 82.5 tokens/s
+[gap]   1364s RESULT libtpu-0.0.55 1c 82.5 tokens/s
+[gap]   1364s start libtpu-0.0.55 2a
+Run 2a: repack model, drafter: none
+server ready in 15.3 s, warmed up at 33.8 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        106.3  106.0  108.7    256            -
+chat        106.0  105.8  107.0    256            -
+story       106.1  105.7  106.3    256            -
+explain     106.7  106.6  106.7    256            -
+facts       106.7  106.1  106.7    256            -
+summary     105.6  105.3  106.9    148            -
+
+geometric mean: 106.2 tokens/s
+[gap]   1440s RESULT libtpu-0.0.55 2a 106.2 tokens/s
+[gap]   1792s RESULT gsm8k 2a 89 of 100 cut off 7
+[gap]   1792s start libtpu-0.0.55 2b
+Run 2b: repack model, drafter: stock
+server ready in 17.7 s, warmed up at 50.1 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        179.7   29.6  183.3    256          85%
+chat        136.6  134.8  137.0    256          48%
+story       112.1  111.9  112.6    256          30%
+explain     136.5  135.3  137.5    256          50%
+facts       138.7  138.0  141.4    256          53%
+summary     118.4  115.2  120.7    140          36%
+
+geometric mean: 135.4 tokens/s
+[gap]   1883s RESULT libtpu-0.0.55 2b 135.4 tokens/s
+[gap]   1883s start libtpu-0.0.55 2c
+Run 2c: repack model, drafter: repack
+server ready in 17.5 s, warmed up at 49.9 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        182.0   29.5  185.9    256          85%
+chat        136.5  136.1  136.7    256          48%
+story       110.7  108.4  113.6    256          30%
+explain     133.0  131.8  134.9    256          49%
+facts       138.6  138.4  140.2    256          52%
+summary     117.4  116.7  117.5    140          36%
+
+geometric mean: 134.6 tokens/s
+[gap]   1975s RESULT libtpu-0.0.55 2c 134.6 tokens/s
+[gap]   2211s RESULT gsm8k 2c 89 of 100 cut off 7
+[gap]   2211s start libtpu-0.0.55 3a
+Run 3a: plain model, drafter: none
+server ready in 15.3 s, warmed up at 33.6 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        107.9  106.5  108.9    256            -
+chat        106.9  106.7  107.0    256            -
+story       106.8  106.2  108.2    256            -
+explain     106.5  106.4  106.6    256            -
+facts       106.3  105.9  106.4    256            -
+summary     107.9  106.8  108.2    150            -
+
+geometric mean: 107.0 tokens/s
+[gap]   2287s RESULT libtpu-0.0.55 3a 107.0 tokens/s
+[gap]   2628s RESULT gsm8k 3a 86 of 100 cut off 6
+[gap]   2628s start libtpu-0.0.55 3b
+Run 3b: plain model, drafter: plain
+server ready in 17.5 s, warmed up at 49.4 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        177.2   29.0  178.6    256          81%
+chat        124.3  122.8  125.3    256          41%
+story       105.9  105.0  106.5    256          26%
+explain     128.8  128.6  129.2    256          44%
+facts       146.2  144.7  146.3    256          58%
+summary     123.2  122.7  123.9    150          40%
+
+geometric mean: 132.5 tokens/s
+[gap]   2720s RESULT libtpu-0.0.55 3b 132.5 tokens/s
+[gap]   2720s start libtpu-0.0.55 3c
+Run 3c: plain model, drafter: repack
+server ready in 17.5 s, warmed up at 56.9 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        176.9  175.6  177.6    256          81%
+chat        129.7  129.1  129.9    256          43%
+story       107.1  105.9  107.6    256          27%
+explain     127.2  124.5  128.4    256          42%
+facts       143.0  142.5  144.2    256          55%
+summary     117.8  117.4  118.7    150          36%
+
+geometric mean: 131.9 tokens/s
+[gap]   2813s RESULT libtpu-0.0.55 3c 131.9 tokens/s
+[gap]   2813s start threads-1 1a
+Run 1a: stock model, drafter: none
+server ready in 15.3 s, warmed up at 35.3 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         31.8   31.7   32.0    256            -
+chat         31.8   31.7   31.9    256            -
+story        32.3   32.2   32.4    256            -
+explain      32.0   31.8   32.5    256            -
+facts        32.5   32.1   32.5    256            -
+summary      31.6   31.1   32.4    198            -
+
+geometric mean: 32.0 tokens/s
+[gap]   2989s RESULT threads-1 1a 32.0 tokens/s
+[gap]   2989s start threads-4 1a
+Run 1a: stock model, drafter: none
+server ready in 14.5 s, warmed up at 33.5 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         56.0   55.9   57.0    256            -
+chat         55.9   55.7   56.4    256            -
+story        56.3   56.3   57.0    256            -
+explain      57.0   56.3   57.7    256            -
+facts        56.0   55.9   56.2    256            -
+summary      56.1   56.1   56.6    198            -
+
+geometric mean: 56.2 tokens/s
+[gap]   3103s RESULT threads-4 1a 56.2 tokens/s
+[gap]   3103s start threads-24 1a
+Run 1a: stock model, drafter: none
+server ready in 14.3 s, warmed up at 33.0 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         58.9   56.5   62.4    256            -
+chat         55.0   53.9   58.6    256            -
+story        56.3   55.0   56.4    256            -
+explain      58.8   58.0   59.4    256            -
+facts        60.8   58.1   61.5    256            -
+summary      58.4   54.0   62.3    198            -
+
+geometric mean: 58.0 tokens/s
+[gap]   3214s RESULT threads-24 1a 58.0 tokens/s
+[gap]   3215s DONE

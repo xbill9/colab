@@ -1,0 +1,35 @@
+Follow-up on a new Colab v5e-1 and a new flex-start v5e-1 VM, 2027-01-01; raw data in runs/2027-01-01
+colab libtpu 0.0.50 | cpu.max: 400000 100000 | CPUs visible 24 | CPU(s): 24 Model name: AMD EPYC 7B13 Thread(s) per core: 2 Hypervisor vendor: KVM L3 cache: 64 MiB (2 instances)
+colab libtpu-0.0.50 1a 21.3 tokens/s
+colab libtpu-0.0.50 2a 102.8 tokens/s
+colab libtpu-0.0.50 2b 129.9 tokens/s
+colab libtpu-0.0.50 2c 132.2 tokens/s
+colab libtpu-0.0.55 1a 21.5 tokens/s
+colab threads-1 1a 28.5 tokens/s
+colab threads-4 1a 49.8 tokens/s
+colab threads-24 1a 9.0 tokens/s
+flex libtpu 0.0.55 | cpu.max: max 100000 | CPUs visible 24 | CPU(s): 24 Model name: AMD EPYC 7B13 Thread(s) per core: 2 Hypervisor vendor: KVM L3 cache: 64 MiB (2 instances)
+flex libtpu-0.0.50 1a 62.7 tokens/s
+flex libtpu-0.0.50 2a 104.5 tokens/s
+flex libtpu-0.0.50 2c 137.2 tokens/s
+flex libtpu-0.0.55 1a 65.0 tokens/s
+flex libtpu-0.0.55 1b 83.1 tokens/s
+flex libtpu-0.0.55 1c 82.5 tokens/s
+flex libtpu-0.0.55 2a 106.2 tokens/s
+flex libtpu-0.0.55 2b 135.4 tokens/s
+flex libtpu-0.0.55 2c 134.6 tokens/s
+flex libtpu-0.0.55 3a 107.0 tokens/s
+flex libtpu-0.0.55 3b 132.5 tokens/s
+flex libtpu-0.0.55 3c 131.9 tokens/s
+flex threads-1 1a 32.0 tokens/s
+flex threads-4 1a 56.2 tokens/s
+flex threads-24 1a 58.0 tokens/s
+flex drafter gain: 1b/1a 1.28x 1c/1a 1.27x 2b/2a 1.27x 2c/2a 1.27x 3b/3a 1.24x 3c/3a 1.23x
+colab drafter gain: 2b/2a 1.26x 2c/2a 1.29x
+colab -t 4 over default, 1a: 2.34x; 2a default over 1a default 4.83x; 2a default over 1a -t 4 2.07x; flex 2a/1a 1.63x
+flex over colab, 1a: threads 1 1.12x threads 4 1.13x threads 24 6.45x default 3.05x
+gsm8k 1a 90 of 100 correct, cut off 3
+gsm8k 2a 89 of 100 correct, cut off 7
+gsm8k 2c 89 of 100 correct, cut off 7
+gsm8k 3a 86 of 100 correct, cut off 6
+gsm8k request limit, from runs/2027-01-01/followup.py: max_tokens 700, that is up to 700 tokens per reply, temperature 0

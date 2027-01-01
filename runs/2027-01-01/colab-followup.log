@@ -1,0 +1,145 @@
+ggml-tpu 98107ca6ebd6a13713d81c800bee12dca0a9f2c0
+llama.cpp 7182ef71e6d5dd0c8ea76486fac134fcd25025d4 + llama.cpp-kv-full.patch
+built 2026-11-22T13:54Z on Ubuntu 24.04.5 LTS
+
+libtpu.so: /usr/local/lib/python3.13/dist-packages/libtpu/libtpu.so
+gemma-4-E2B_q4_0-it.gguf: reconstructing file:   0%|          |  0.00B / 3.35GB 
+gemma-4-E2B_q4_0-it.gguf: downloading bytes:           |  0.00B            
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+stock model      3.35 GB in  30.8 s
+MTP/mtp-gemma-4-E2B-it-BF16.gguf: reconstructing file:   0%|          |  0.00B /
+170MB            
+MTP/mtp-gemma-4-E2B-it-BF16.gguf: downloading bytes:           |  0.00B         
+stock drafter    0.17 GB in   2.7 s
+gemma-4-E2B-it-q4_0-exact.gguf: reconstructing file:   0%|          |  0.00B / 
+2.62GB            
+gemma-4-E2B-it-q4_0-exact.gguf: downloading bytes:           |  0.00B           
+repack model     2.62 GB in  23.9 s
+gemma-4-E2B-it-qat-assistant-q4_0-exact.(…): reconstructing file:   0%|         
+|  0.00B / 59.2MB            
+gemma-4-E2B-it-qat-assistant-q4_0-exact.(…): downloading bytes:           |  
+0.00B            
+repack drafter   0.06 GB in   1.8 s
+gemma-4-E2B-it-BF16.gguf: reconstructing file:   0%|          |  0.00B / 9.31GB 
+gemma-4-E2B-it-BF16.gguf: downloading bytes:           |  0.00B            
+plain model      9.31 GB in  84.8 s
+mtp-gemma-4-E2B-it-BF16.gguf: reconstructing file:   0%|          |  0.00B /  
+170MB            
+mtp-gemma-4-E2B-it-BF16.gguf: downloading bytes:           |  0.00B            
+plain drafter    0.17 GB in   2.7 s
+ready
+[gap]    155s host {"libtpu": "0.0.50", "python": "3.13.18", "colab": true, "lscpu": "CPU(s):                                  24\nModel name:                              AMD EPYC 7B13\nThread(s) per core:                      2\nHypervisor vendor:                       KVM\nL3 cache:                                64 MiB (2 instances)", "uname": "Linux 6cd982417326 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux", "dmesg": "dmesg: read kernel buffer failed: Operation not permitted", "cpu_max": "400000 100000", "affinity": 24, "load": [7.12060546875, 3.25830078125, 1.279296875], "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"", "python_loop_s": 0.7738494279999486, "memcpy_gb_s": 1.445865399861957, "stat_us": 1.4579610549998279, "thread_roundtrip_us": 12.956670950001126}
+[gap]    155s start libtpu-0.0.50 1a
+Run 1a: stock model, drafter: none
+server ready in 18.2 s, warmed up at 42.9 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         21.1   21.0   21.7    256            -
+chat         21.2   20.9   21.7    256            -
+story        21.6   21.0   22.0    256            -
+explain      21.9   21.5   21.9    256            -
+facts        20.8   20.7   21.3    256            -
+summary      21.4   20.8   21.5    188            -
+
+geometric mean: 21.3 tokens/s
+[gap]    405s RESULT libtpu-0.0.50 1a 21.3 tokens/s
+[gap]    413s start libtpu-0.0.55 1a
+Run 1a: stock model, drafter: none
+server ready in 34.0 s, warmed up at 56.5 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         22.0   21.7   22.1    256            -
+chat         21.0   20.2   21.4    256            -
+story        21.7   21.7   22.2    256            -
+explain      21.6   21.4   21.8    256            -
+facts        21.3   21.0   21.5    256            -
+summary      21.2   20.5   21.8    198            -
+
+geometric mean: 21.5 tokens/s
+[gap]    678s RESULT libtpu-0.0.55 1a 21.5 tokens/s
+[gap]    678s start threads-1 1a
+Run 1a: stock model, drafter: none
+server ready in 19.5 s, warmed up at 42.9 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         27.9   27.8   28.1    256            -
+chat         28.0   27.8   28.0    256            -
+story        28.3   27.5   28.7    256            -
+explain      29.0   28.4   29.3    256            -
+facts        28.8   28.8   29.0    256            -
+summary      28.9   28.6   28.9    188            -
+
+geometric mean: 28.5 tokens/s
+[gap]    878s RESULT threads-1 1a 28.5 tokens/s
+[gap]    878s start threads-4 1a
+Run 1a: stock model, drafter: none
+server ready in 19.6 s, warmed up at 42.2 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code         49.8   49.6   50.0    256            -
+chat         49.3   48.7   49.5    256            -
+story        50.4   50.3   50.8    256            -
+explain      50.0   49.9   50.1    256            -
+facts        49.1   48.5   49.8    256            -
+summary      50.1   49.5   50.2    188            -
+
+geometric mean: 49.8 tokens/s
+[gap]   1011s RESULT threads-4 1a 49.8 tokens/s
+[gap]   1011s start threads-24 1a
+Run 1a: stock model, drafter: none
+server ready in 20.1 s, warmed up at 49.3 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code          9.2    8.9    9.3    256            -
+chat          8.9    8.8    9.0    256            -
+story         8.9    8.8    9.0    256            -
+explain       9.1    8.9    9.2    256            -
+facts         8.9    8.9    9.2    256            -
+summary       8.9    8.6    9.2    188            -
+
+geometric mean: 9.0 tokens/s
+[gap]   1552s RESULT threads-24 1a 9.0 tokens/s
+[gap]   1552s start libtpu-0.0.50 2a
+Run 2a: repack model, drafter: none
+server ready in 20.2 s, warmed up at 41.4 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        102.1  101.6  102.7    256            -
+chat        102.4  101.7  103.4    256            -
+story       103.3  101.6  103.7    256            -
+explain     103.1  102.1  105.0    256            -
+facts       104.8  100.0  105.3    256            -
+summary     101.2  100.2  102.1    140            -
+
+geometric mean: 102.8 tokens/s
+[gap]   1637s RESULT libtpu-0.0.50 2a 102.8 tokens/s
+[gap]   1637s start libtpu-0.0.50 2b
+Run 2b: repack model, drafter: stock
+server ready in 23.3 s, warmed up at 63.0 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        171.4   22.8  176.2    256          85%
+chat        125.7  123.8  127.1    256          48%
+story       107.1  106.8  109.1    256          33%
+explain     131.8  122.7  132.9    256          47%
+facts       135.7  134.1  142.3    256          53%
+summary     116.4  112.8  118.4    140          36%
+
+geometric mean: 129.9 tokens/s
+[gap]   1746s RESULT libtpu-0.0.50 2b 129.9 tokens/s
+[gap]   1746s start libtpu-0.0.50 2c
+Run 2c: repack model, drafter: repack
+server ready in 22.8 s, warmed up at 62.4 s
+
+prompt   tokens/s    min    max tokens  drafts kept
+code        177.5   23.7  181.0    256          85%
+chat        130.2  128.2  132.5    256          48%
+story       113.6  112.5  114.3    256          33%
+explain     128.7  126.7  130.9    256          47%
+facts       136.1  135.2  137.2    256          53%
+summary     115.9  115.3  116.7    140          36%
+
+geometric mean: 132.2 tokens/s
+[gap]   1853s RESULT libtpu-0.0.50 2c 132.2 tokens/s
+[gap]   1855s DONE

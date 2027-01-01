@@ -1,0 +1,555 @@
+{
+ "host": {
+  "libtpu": "0.0.50",
+  "python": "3.13.18",
+  "colab": true,
+  "lscpu": "CPU(s):                                  24\nModel name:                              AMD EPYC 7B13\nThread(s) per core:                      2\nHypervisor vendor:                       KVM\nL3 cache:                                64 MiB (2 instances)",
+  "uname": "Linux 6cd982417326 6.6.159+ #1 SMP Thu Oct 22 03:07:54 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux",
+  "dmesg": "dmesg: read kernel buffer failed: Operation not permitted",
+  "cpu_max": "400000 100000",
+  "affinity": 24,
+  "load": [
+   7.12060546875,
+   3.25830078125,
+   1.279296875
+  ],
+  "os": "PRETTY_NAME=\"Ubuntu 24.04.5 LTS\"",
+  "python_loop_s": 0.7738494279999486,
+  "memcpy_gb_s": 1.445865399861957,
+  "stat_us": 1.4579610549998279,
+  "thread_roundtrip_us": 12.956670950001126
+ },
+ "runs": {
+  "libtpu-0.0.50": {
+   "1a": {
+    "model": "stock",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 3.349516256,
+    "ready_s": 18.24770714699997,
+    "warm_s": 42.92944838400001,
+    "tok_s": 21.301998269656963,
+    "prompts": {
+     "code": {
+      "tok_s": 21.063815182285843,
+      "min": 21.040353913604843,
+      "max": 21.732032786223016,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+     },
+     "chat": {
+      "tok_s": 21.150851856779372,
+      "min": 20.868965728329766,
+      "max": 21.710035655540914,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+     },
+     "story": {
+      "tok_s": 21.606419496006115,
+      "min": 20.996901598391194,
+      "max": 21.98236824415015,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+     },
+     "explain": {
+      "tok_s": 21.859315673120765,
+      "min": 21.53349019284634,
+      "max": 21.865347360196612,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To turn from a liquid to a gas, it needs energy. The refrigerator \"steals\" that energy from the food and the air *inside* the fridge. This is why the inside gets cold!\n\n### 3. The Heat Dump"
+     },
+     "facts": {
+      "tok_s": 20.79671989240511,
+      "min": 20.73152359869331,
+      "max": 21.304708716591815,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+     },
+     "summary": {
+      "tok_s": 21.35221645712378,
+      "min": 20.778784394443996,
+      "max": 21.5011134587312,
+      "tokens": 188,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the burden of taxation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+     }
+    }
+   },
+   "2a": {
+    "model": "repack",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 2.620370912,
+    "ready_s": 20.248853716999974,
+    "warm_s": 41.35583413500012,
+    "tok_s": 102.80513289713247,
+    "prompts": {
+     "code": {
+      "tok_s": 102.07202201873643,
+      "min": 101.59046850336922,
+      "max": 102.69082169571139,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(13)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += "
+     },
+     "chat": {
+      "tok_s": 102.39960421549053,
+      "min": 101.74267243288276,
+      "max": 103.37786148907092,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is a huge life change, and it's completely normal to feel lonely! It takes time to build a new support system and a sense of belonging.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you navigate this feeling and start building a fulfilling life in your new city:\n\n---\n\n## Phase 1: Immediate Comfort & Self-Care (The First Few Weeks)\n\nBefore diving into big social changes, focus on making your new space feel like *home*.\n\n1. **Establish a Routine:** Loneliness often thrives in unstructured time. Create a daily routine that includes:\n    * **Morning Ritual:** Wake up at a consistent time, make your bed, and have a healthy breakfast.\n    * **Movement:** Even a 15-minute walk around the neighborhood helps boost mood.\n    * **Dedicated \"Me Time\":** Schedule time just for you\u2014reading, listening to music, or journaling.\n2. **Explore Your Immediate Surroundings:** Don't wait for invitations. Become a tourist in your own city.\n    * **Find Your Local Spots:** Locate the best coffee shop, the quiet park, the local bookstore, or the neighborhood market. Become a regular"
+     },
+     "story": {
+      "tok_s": 103.27595375343293,
+      "min": 101.56886050094558,
+      "max": 103.65832589771159,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the Atlantic. For thirty years, the lighthouse at Black Rock had been his world\u2014a solitary, granite tower perched on a jagged tooth of coastline, where the only company was the wind, the gulls, and the endless, churning grey of the sea.\n\nHis days were a ritual: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the ocean. Routine was the anchor that kept the wildness of the sea at bay.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his evening rounds. The waves were monstrous, white-capped beasts hurling themselves against the rocks with terrifying force. It was in the chaos of the storm that he saw it.\n\nTucked into a narrow crevice between two barnacle-encrusted boulders, washed up near the base of the cliff, was a bottle.\n\nIt wasn't the usual debris\u2014no splintered wood, no tangled fishing line. This was a bottle of thick, dark green glass, stoppered with a cork that looked strangely intact despite the violence of the surf. It was heavy, weighted with the salt of"
+     },
+     "explain": {
+      "tok_s": 103.11487806160206,
+      "min": 102.13669975895739,
+      "max": 105.03734386507767,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? A refrigerator is like a **super-smart machine** that does this job!\n\nHere\u2019s how it works, step-by-step:\n\n### 1. The Magic Ingredient: Refrigerant (The \"Cooling Agent\")\n\nInside the fridge, there's a special liquid called a **refrigerant**. Think of this liquid like a tiny, invisible helper that loves to move around.\n\n### 2. The Engine: The Compressor (The \"Heart\")\n\nThe first part of the fridge is called the **compressor**. This is like the **heart** of the machine.\n\n*   The compressor takes the warm air from inside your fridge and squeezes it really hard.\n*   When you squeeze a gas, it gets **hot**! So, the compressor makes the air inside the fridge very hot.\n\n### 3. The Heat Transfer: The Condenser (The \"Sweater\")\n\nNow, this hot, squeezed air has to get rid of its heat. This is where the **condenser** comes in.\n\n*   The hot air flows through the condenser, and because it\u2019s hot, it starts"
+     },
+     "facts": {
+      "tok_s": 104.81335823643919,
+      "min": 100.0049414206349,
+      "max": 105.27671675361285,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching hot days and freezing cold nights because it has almost no atmosphere to trap heat.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, even though Mercury is closer to the Sun. This is due to its incredibly thick atmosphere, which creates a runaway greenhouse effect.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, largely because it has liquid water on its surface and a stable atmosphere that allows for a wide range of temperatures.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is caused by iron oxide (rust) on its surface. It also hosts Olympus Mons, the largest volcano and tallest mountain in the solar system.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system\u2014it is so massive that it could fit all the other planets inside it combined. It is also famous for its Great Red Spot, a persistent storm"
+     },
+     "summary": {
+      "tok_s": 101.19210119210119,
+      "min": 100.20957498884356,
+      "max": 102.14902440332844,
+      "tokens": 140,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was triggered by a confluence of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Three Estates, where the privileged First and Second Estates enjoyed vast wealth and exemption from taxation while the Third Estate bore the brunt of the financial burden, fueled intense resentment. Economically, France faced a severe financial crisis exacerbated by costly wars and an inefficient tax system, leading to widespread poverty and soaring food prices. Politically, the absolute monarchy of Louis XVI was perceived as indecisive and unresponsive, while the Enlightenment ideals of liberty, equality, and popular sovereignty provided the intellectual framework for challenging the entrenched aristocratic privilege and demanding a more representative government."
+     }
+    }
+   },
+   "2b": {
+    "model": "repack",
+    "drafter": "stock",
+    "draft_tokens": 2,
+    "gb": 2.790583584,
+    "ready_s": 23.264223291999997,
+    "warm_s": 63.01377715900003,
+    "tok_s": 129.917894792618,
+    "prompts": {
+     "code": {
+      "tok_s": 171.4459753561538,
+      "min": 22.757504510225036,
+      "max": 176.2013476984649,
+      "tokens": 256,
+      "drafted": 567,
+      "accepted": 480,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(13)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += "
+     },
+     "chat": {
+      "tok_s": 125.73976897413114,
+      "min": 123.79415992554873,
+      "max": 127.13486865721649,
+      "tokens": 256,
+      "drafted": 783,
+      "accepted": 372,
+      "text": "Moving to a new city is a huge life change, and it's completely normal to feel lonely! It takes time to build a new support system and a sense of belonging.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you navigate this feeling and start building a fulfilling life in your new city:\n\n---\n\n## Phase 1: Immediate Comfort & Self-Care (The First Few Weeks)\n\nBefore diving into big social changes, focus on making your new space feel like *home*.\n\n1. **Establish a Routine:** Loneliness often thrives in unstructured time. Create a daily routine that includes:\n    * **Morning Ritual:** Wake up at a consistent time, make your bed, and have a healthy breakfast.\n    * **Movement:** Even a 15-minute walk around the neighborhood helps boost mood.\n    * **Dedicated \"Me Time\":** Schedule time just for you\u2014reading, listening to music, or journaling.\n2. **Explore Your Immediate Surroundings:** Don't wait for invitations. Become a tourist in your own city.\n    * **Find Your Local Spots:** Locate the best coffee shop, the quiet park, the local bookstore, or the neighborhood market. Become a regular"
+     },
+     "story": {
+      "tok_s": 107.10635997565535,
+      "min": 106.83706969799046,
+      "max": 109.09146913267577,
+      "tokens": 256,
+      "drafted": 915,
+      "accepted": 306,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the sea. For forty years, the lighthouse at Black Rock had been his world\u2014a solitary, granite tower perched on a jagged tooth of coastline, where the only company was the gulls and the ceaseless, murmuring ocean.\n\nHis days were a ritual of oil, polish, and vigilance. He was a man of routine, his heart as steady and predictable as the beam he tended. Until the Tuesday when the tide was unusually low, exposing a stretch of sand usually hidden by the surf.\n\nIt was while mending a loose pane in the lantern room window that he saw it. A glint of green glass nestled in the damp sand, half-buried near a cluster of barnacle-encrusted stones.\n\nIt was a bottle. Not the thick, murky glass of a fishing vessel, but a slender, pale green bottle, stoppered with a cork that looked strangely intact.\n\nElias felt a prickle of something unfamiliar\u2014a sharp, electric curiosity that cut through the dull monotony of his existence. He retrieved it, his joints protesting the sudden movement. The glass was cool beneath his calloused fingers.\n\nBack in the warmth of the lamp room, under"
+     },
+     "explain": {
+      "tok_s": 131.78171985997028,
+      "min": 122.72637360892061,
+      "max": 132.94364336486097,
+      "tokens": 256,
+      "drafted": 786,
+      "accepted": 372,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? A refrigerator is like a **super-smart machine** that does this job!\n\nHere\u2019s how it works, step-by-step:\n\n### 1. The Magic Ingredient: Refrigerant (The \"Cooling Agent\")\n\nInside the fridge, there's a special liquid called a **refrigerant**. Think of this liquid like a tiny, invisible helper that loves to move around.\n\n### 2. The Engine: The Compressor (The \"Heart\")\n\nThe first part of the fridge is called the **compressor**. This is like the **heart** of the machine.\n\n*   The compressor takes the warm air from inside your fridge and squeezes it really hard.\n*   When you squeeze a gas, it gets **hot**! So, the compressor makes the air inside the fridge very hot.\n\n### 3. The Heat Transfer: The Condenser (The \"Sweater\")\n\nNow, this hot, squeezed air has to get rid of its heat. This is where the **condenser** comes in.\n\n*   The hot air flows through the condenser, and because it\u2019s hot, it starts"
+     },
+     "facts": {
+      "tok_s": 135.70954538366686,
+      "min": 134.11198929628546,
+      "max": 142.32674648871546,
+      "tokens": 256,
+      "drafted": 738,
+      "accepted": 393,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with surface temperatures ranging from scorching hot during the day to freezing cold at night.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with surface temperatures hot enough to melt lead, due to a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, largely because it has liquid water on its surface and a stable atmosphere.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because of the iron oxide (rust) prevalent on its surface, and it is home to Olympus Mons, the largest volcano and tallest mountain in the solar system.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system\u2014it is so massive that it could fit all the other planets inside it. It is also famous for its Great Red Spot, a persistent storm larger than Earth.\n\n**6. Saturn**\n* **Fact:** Saturn"
+     },
+     "summary": {
+      "tok_s": 116.44827727759008,
+      "min": 112.80224306043037,
+      "max": 118.39198137072361,
+      "tokens": 140,
+      "drafted": 486,
+      "accepted": 177,
+      "text": "The French Revolution was triggered by a confluence of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Three Estates, where the privileged First and Second Estates enjoyed vast wealth and exemption from taxation while the Third Estate bore the brunt of the financial burden, fueled intense resentment. Economically, France faced a severe financial crisis exacerbated by costly wars and an inefficient tax system, leading to widespread poverty and soaring food prices. Politically, the absolute monarchy of Louis XVI was perceived as indecisive and unresponsive, while the Enlightenment ideals of liberty, equality, and popular sovereignty provided the intellectual framework for challenging the entrenched aristocratic privilege and demanding a more representative government."
+     }
+    }
+   },
+   "2c": {
+    "model": "repack",
+    "drafter": "repack",
+    "draft_tokens": 2,
+    "gb": 2.679606912,
+    "ready_s": 22.75262729699989,
+    "warm_s": 62.370763045999865,
+    "tok_s": 132.1615370315658,
+    "prompts": {
+     "code": {
+      "tok_s": 177.5057724181089,
+      "min": 23.739172958866344,
+      "max": 180.98429907974807,
+      "tokens": 256,
+      "drafted": 567,
+      "accepted": 480,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(2)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(13)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += "
+     },
+     "chat": {
+      "tok_s": 130.17031381765537,
+      "min": 128.2180853872111,
+      "max": 132.48033316465904,
+      "tokens": 256,
+      "drafted": 783,
+      "accepted": 372,
+      "text": "Moving to a new city is a huge life change, and it's completely normal to feel lonely! It takes time to build a new support system and a sense of belonging.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you navigate this feeling and start building a fulfilling life in your new city:\n\n---\n\n## Phase 1: Immediate Comfort & Self-Care (The First Few Weeks)\n\nBefore diving into big social changes, focus on making your new space feel like *home*.\n\n1. **Establish a Routine:** Loneliness often thrives in unstructured time. Create a daily routine that includes:\n    * **Morning Ritual:** Wake up at a consistent time, make your bed, and have a healthy breakfast.\n    * **Movement:** Even a 15-minute walk around the neighborhood helps boost mood.\n    * **Dedicated \"Me Time\":** Schedule time just for you\u2014reading, listening to music, or journaling.\n2. **Explore Your Immediate Surroundings:** Don't wait for invitations. Become a tourist in your own city.\n    * **Find Your Local Spots:** Locate the best coffee shop, the quiet park, the local bookstore, or the neighborhood market. Become a regular"
+     },
+     "story": {
+      "tok_s": 113.60431749867351,
+      "min": 112.45369553713176,
+      "max": 114.34408421822951,
+      "tokens": 256,
+      "drafted": 915,
+      "accepted": 306,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the sea. For forty years, the lighthouse at Black Rock had been his world\u2014a solitary, granite tower perched on a jagged tooth of coastline, where the only company was the gulls and the ceaseless, murmuring ocean.\n\nHis days were a ritual of oil, polish, and vigilance. He was a man of routine, his heart as steady and predictable as the beam he tended. Until the Tuesday when the tide was unusually low, exposing a stretch of sand usually hidden by the surf.\n\nIt was while mending a loose pane in the lantern room window that he saw it. A glint of green glass nestled in the damp sand, half-buried near a cluster of barnacle-encrusted stones.\n\nIt was a bottle. Not the thick, murky glass of a fishing vessel, but a slender, pale green bottle, stoppered with a cork that looked strangely intact.\n\nElias felt a prickle of something unfamiliar\u2014a sharp, electric curiosity that cut through the dull monotony of his existence. He retrieved it, his joints protesting the sudden movement. The glass was cool beneath his calloused fingers.\n\nBack in the warmth of the lamp room, under"
+     },
+     "explain": {
+      "tok_s": 128.73898398184124,
+      "min": 126.68289532515276,
+      "max": 130.86587018105678,
+      "tokens": 256,
+      "drafted": 786,
+      "accepted": 372,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? A refrigerator is like a **super-smart machine** that does this job!\n\nHere\u2019s how it works, step-by-step:\n\n### 1. The Magic Ingredient: Refrigerant (The \"Cooling Agent\")\n\nInside the fridge, there's a special liquid called a **refrigerant**. Think of this liquid like a tiny, invisible helper that loves to move around.\n\n### 2. The Engine: The Compressor (The \"Heart\")\n\nThe first part of the fridge is called the **compressor**. This is like the **heart** of the machine.\n\n*   The compressor takes the warm air from inside your fridge and squeezes it really hard.\n*   When you squeeze a gas, it gets **hot**! So, the compressor makes the air inside the fridge very hot.\n\n### 3. The Heat Transfer: The Condenser (The \"Sweater\")\n\nNow, this hot, squeezed air has to get rid of its heat. This is where the **condenser** comes in.\n\n*   The hot air flows through the condenser, and because it\u2019s hot, it starts"
+     },
+     "facts": {
+      "tok_s": 136.10685295335858,
+      "min": 135.23324552895025,
+      "max": 137.21680200906923,
+      "tokens": 256,
+      "drafted": 738,
+      "accepted": 393,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with surface temperatures ranging from scorching hot during the day to freezing cold at night.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with surface temperatures hot enough to melt lead, due to a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, largely because it has liquid water on its surface and a stable atmosphere.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because of the iron oxide (rust) prevalent on its surface, and it is home to Olympus Mons, the largest volcano and tallest mountain in the solar system.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system\u2014it is so massive that it could fit all the other planets inside it. It is also famous for its Great Red Spot, a persistent storm larger than Earth.\n\n**6. Saturn**\n* **Fact:** Saturn"
+     },
+     "summary": {
+      "tok_s": 115.85669776738308,
+      "min": 115.27128973645998,
+      "max": 116.73266121074444,
+      "tokens": 140,
+      "drafted": 486,
+      "accepted": 177,
+      "text": "The French Revolution was triggered by a confluence of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Three Estates, where the privileged First and Second Estates enjoyed vast wealth and exemption from taxation while the Third Estate bore the brunt of the financial burden, fueled intense resentment. Economically, France faced a severe financial crisis exacerbated by costly wars and an inefficient tax system, leading to widespread poverty and soaring food prices. Politically, the absolute monarchy of Louis XVI was perceived as indecisive and unresponsive, while the Enlightenment ideals of liberty, equality, and popular sovereignty provided the intellectual framework for challenging the entrenched aristocratic privilege and demanding a more representative government."
+     }
+    }
+   }
+  },
+  "libtpu-0.0.55": {
+   "1a": {
+    "model": "stock",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 3.349516256,
+    "ready_s": 34.041269467000006,
+    "warm_s": 56.521492588,
+    "tok_s": 21.45910496676951,
+    "prompts": {
+     "code": {
+      "tok_s": 21.959776578649585,
+      "min": 21.734859432992916,
+      "max": 22.08131361474914,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+     },
+     "chat": {
+      "tok_s": 21.035174771780728,
+      "min": 20.18986549511607,
+      "max": 21.357690816519593,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+     },
+     "story": {
+      "tok_s": 21.747504985508915,
+      "min": 21.67298257041743,
+      "max": 22.24401651221323,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+     },
+     "explain": {
+      "tok_s": 21.57681867831578,
+      "min": 21.432780538497347,
+      "max": 21.76658825288815,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To get this cold, the refrigerant has to **steal the heat** from the inside of your fridge. It sucks the warmth out of the food and the air inside, making the inside of the fridge cold!\n\n### 3. The Heat"
+     },
+     "facts": {
+      "tok_s": 21.294484177446684,
+      "min": 21.04260062117757,
+      "max": 21.50649723932481,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+     },
+     "summary": {
+      "tok_s": 21.15590495135162,
+      "min": 20.528161459304275,
+      "max": 21.7539635555959,
+      "tokens": 198,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the brunt of taxation and lacked political representation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings and demanding a more just society. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+     }
+    }
+   }
+  },
+  "threads-1": {
+   "1a": {
+    "model": "stock",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 3.349516256,
+    "ready_s": 19.475503076999985,
+    "warm_s": 42.92434492099994,
+    "tok_s": 28.468016685699002,
+    "prompts": {
+     "code": {
+      "tok_s": 27.852028616157213,
+      "min": 27.791291974659572,
+      "max": 28.079636933597936,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+     },
+     "chat": {
+      "tok_s": 27.963031337346774,
+      "min": 27.817142974333287,
+      "max": 28.009312272527314,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+     },
+     "story": {
+      "tok_s": 28.31399487483382,
+      "min": 27.52230601954926,
+      "max": 28.674134985683175,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+     },
+     "explain": {
+      "tok_s": 28.998609772531495,
+      "min": 28.40374622021324,
+      "max": 29.25376401298317,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To turn from a liquid to a gas, it needs energy. The refrigerator \"steals\" that energy from the food and the air *inside* the fridge. This is why the inside gets cold!\n\n### 3. The Heat Dump"
+     },
+     "facts": {
+      "tok_s": 28.81423653798869,
+      "min": 28.8100142253682,
+      "max": 29.028864937229343,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+     },
+     "summary": {
+      "tok_s": 28.887951360722923,
+      "min": 28.620702532641378,
+      "max": 28.921768626469635,
+      "tokens": 188,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the burden of taxation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+     }
+    }
+   }
+  },
+  "threads-4": {
+   "1a": {
+    "model": "stock",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 3.349516256,
+    "ready_s": 19.58591184699992,
+    "warm_s": 42.17325947799998,
+    "tok_s": 49.780596774060214,
+    "prompts": {
+     "code": {
+      "tok_s": 49.75893260650168,
+      "min": 49.61247790785543,
+      "max": 50.044804819373574,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+     },
+     "chat": {
+      "tok_s": 49.26135971784639,
+      "min": 48.68941461576032,
+      "max": 49.484180780654675,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+     },
+     "story": {
+      "tok_s": 50.40687241368268,
+      "min": 50.263201777779884,
+      "max": 50.764756120139275,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+     },
+     "explain": {
+      "tok_s": 50.02966464821495,
+      "min": 49.90187920692411,
+      "max": 50.093980235862105,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To turn from a liquid to a gas, it needs energy. The refrigerator \"steals\" that energy from the food and the air *inside* the fridge. This is why the inside gets cold!\n\n### 3. The Heat Dump"
+     },
+     "facts": {
+      "tok_s": 49.12725905921107,
+      "min": 48.475041721803066,
+      "max": 49.75807817520931,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+     },
+     "summary": {
+      "tok_s": 50.11217624050415,
+      "min": 49.46058863919373,
+      "max": 50.165546302799235,
+      "tokens": 188,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the burden of taxation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+     }
+    }
+   }
+  },
+  "threads-24": {
+   "1a": {
+    "model": "stock",
+    "drafter": "none",
+    "draft_tokens": 0,
+    "gb": 3.349516256,
+    "ready_s": 20.068414962000134,
+    "warm_s": 49.27240188000019,
+    "tok_s": 8.992029154896763,
+    "prompts": {
+     "code": {
+      "tok_s": 9.172071294690017,
+      "min": 8.949189973720616,
+      "max": 9.273441496330518,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "```python\ndef is_prime(n):\n    \"\"\"\n    Checks whether a given integer is a prime number.\n\n    A prime number is a natural number greater than 1 that has no positive \n    divisors other than 1 and itself.\n\n    Args:\n        n (int): The integer to check.\n\n    Returns:\n        bool: True if n is a prime number, False otherwise.\n\n    Examples:\n        >>> is_prime(7)\n        True\n        >>> is_prime(10)\n        False\n        >>> is_prime(2)\n        True\n        >>> is_prime(1)\n        False\n    \"\"\"\n    if n <= 1:\n        return False\n    if n <= 3:\n        return True\n    if n % 2 == 0 or n % 3 == 0:\n        return False\n    \n    # Check for factors from 5 up to the square root of n\n    i = 5\n    while i * i <= n:\n        if n % i == 0 or n % (i + 2) == 0:\n            return False\n        i += 6"
+     },
+     "chat": {
+      "tok_s": 8.883966513368888,
+      "min": 8.79192654279865,
+      "max": 8.959361390773966,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Moving to a new city is exciting, but it's completely normal to feel lonely at first! It takes time to build a new life and a support system. The key is to be proactive and patient with yourself.\n\nHere is a comprehensive set of advice, broken down into different areas, to help you combat loneliness and start building connections:\n\n---\n\n## Phase 1: Immediate Comfort & Exploration (The First Few Weeks)\n\nWhen you're feeling down, the goal is to create small, manageable positive experiences.\n\n### 1. Become a Tourist in Your Own City\n* **Schedule \"Discovery Days\":** Pick one day a week dedicated to exploring a neighborhood you haven't seen yet, or a museum/park you've never visited. This turns \"being in a new place\" into \"discovering my new place.\"\n* **Find Local Gems:** Look up local coffee shops, independent bookstores, or unique markets. These are low-pressure places where you can observe the city and feel connected to its culture.\n* **Use the Library:** Libraries are fantastic, free resources. They often host free workshops, book clubs, or community events.\n\n### 2. Create Routine (Even a Small One)\nLoneliness often thrives"
+     },
+     "story": {
+      "tok_s": 8.945118331462517,
+      "min": 8.799909419599041,
+      "max": 8.979222923258913,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Elias lived a life measured in the rhythmic sweep of light and the relentless sigh of the North Sea. For thirty years, the lighthouse at Oakhaven had been his world\u2014a solitary, granite tower perched on a jagged tooth of rock, where the only company was the wind, the gulls, and the endless, hypnotic pulse of the lamp.\n\nHe was a man carved from the same stoic stone as his home: weathered, quiet, and deeply rooted in routine. His days were a predictable liturgy: polish the lens, trim the wick, log the weather, and watch the horizon until the sun bled into the Atlantic. Routine was not a cage, Elias had always told himself; it was a shield against the chaos of the world.\n\nOne Tuesday, during a particularly fierce gale that rattled the very foundations of the tower, Elias was performing his nightly rounds on the lower terrace. The sea was a churning, grey beast, throwing spray high enough to taste the salt in the air. As he was collecting driftwood\u2014a tangle of barnacle-encrusted ropes and splintered wood\u2014he noticed something wedged between two barnacle-crusted boulders near the tide line.\n\nIt was a bottle.\n\nNot a modern, sleek thing, but an old"
+     },
+     "explain": {
+      "tok_s": 9.140013610376345,
+      "min": 8.885340947083264,
+      "max": 9.243477548499257,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Imagine you have a box, and you want to keep some ice cream or milk super cold, right? That's what a refrigerator does! It's like a tiny, super-smart machine that works hard to make things cold.\n\nHere\u2019s how it works, step-by-step, using a simple analogy:\n\n### 1. The Magic Loop (The Refrigerant)\n\nInside the fridge, there are special tubes filled with a liquid called **refrigerant**. Think of the refrigerant like a tiny, energetic helper that loves to move.\n\n### 2. The Heat Thief (The Evaporator)\n\nThe refrigerant starts as a **liquid** and flows through a part of the fridge called the **evaporator** (this is usually the coils on the back or inside the freezer).\n\n*   **What happens here:** The liquid refrigerant gets very cold, and when it gets cold, it starts to **boil** or turn into a gas.\n*   **The Trick:** To turn from a liquid to a gas, it needs energy. The refrigerator \"steals\" that energy from the food and the air *inside* the fridge. This is why the inside gets cold!\n\n### 3. The Heat Dump"
+     },
+     "facts": {
+      "tok_s": 8.9145001896691,
+      "min": 8.887500967169222,
+      "max": 9.173638302004878,
+      "tokens": 256,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "Here are the planets of our solar system, in order from the Sun, along with one interesting fact about each:\n\n**1. Mercury**\n* **Fact:** Mercury has the most extreme temperature variations in the solar system, with scorching daytime temperatures and freezing nighttime temperatures.\n\n**2. Venus**\n* **Fact:** Venus is the hottest planet in the solar system, with a runaway greenhouse effect caused by its thick atmosphere.\n\n**3. Earth**\n* **Fact:** Earth is the only known planet to support life, thanks to the presence of liquid water on its surface.\n\n**4. Mars**\n* **Fact:** Mars is known as the \"Red Planet\" because its reddish appearance is due to iron oxide (rust) on its surface.\n\n**5. Jupiter**\n* **Fact:** Jupiter is the largest planet in the solar system and is a gas giant, meaning it has no solid surface.\n\n**6. Saturn**\n* **Fact:** Saturn is famous for its spectacular and complex system of rings, which are made up of countless pieces of ice and rock.\n\n**7. Uranus**\n* **Fact:** Uranus is unique because it rotates on its side, with its axis tilted at an almost 90-degree"
+     },
+     "summary": {
+      "tok_s": 8.901064995766996,
+      "min": 8.642859394358329,
+      "max": 9.209308019982524,
+      "tokens": 188,
+      "drafted": 0,
+      "accepted": 0,
+      "text": "The French Revolution was caused by a complex interplay of deep-seated social, economic, and political grievances. Socially, the rigid and inequitable structure of the Ancien R\u00e9gime, characterized by the privileged First and Second Estates (clergy and nobility) enjoying vast wealth and exemption from taxes, created intense resentment among the Third Estate, which bore the burden of taxation. Economically, France faced a severe financial crisis exacerbated by costly wars, extravagant royal spending, and a disastrous harvest, leading to crippling debt and soaring bread prices that impoverished the common people. Politically, the absolute monarchy of Louis XVI was perceived as inefficient and unresponsive, while the Enlightenment's ideas promoting liberty, equality, and popular sovereignty provided the intellectual framework for challenging the divine right of kings. These converging factors\u2014systemic inequality, fiscal collapse, and the influence of new political thought\u2014culminated in widespread popular unrest and the eventual overthrow of the monarchy."
+     }
+    }
+   }
+  }
+ },
+ "gsm8k": {}
+}
